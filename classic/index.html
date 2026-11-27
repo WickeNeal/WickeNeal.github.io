@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Neal Wicke · Work</title>
+<meta name="description" content="Apps and scroll sites built by Neal Wicke, full-stack developer in Belgium, with recordings and screenshots.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, shown to an employer
+   IDEA the recordings laid out as a contact sheet; every project opens into its own viewer
+   PICTURE the real screen recordings and captures of each app and site
+   COLOUR forest ground, white ink, lime on the one action and the active frame
+   TYPE Switzer 400/500 only
+   LAYOUT text band and sheet on the first screen; then one row per project, text beside its viewer */
+:root{--bg:#0f1f10;--surface:#162a17;--ink:#fff;--muted:#a7b0a7;--accent:#c6f19d;--accent-ink:#0f1f10;--field-1:#000;--field-2:#fff;--field-2-ink:#0f1f10;
+--step-small:clamp(.8125rem,.79rem + .1vw,.875rem);--step-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);--step-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);--step-head:clamp(2rem,1.3rem + 3.2vw,4rem);
+--m:max(20px,env(safe-area-inset-left,0px));--gap:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--step-body)/1.45 Switzer,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+h1,h2,h3{font-weight:500;letter-spacing:-.03em;line-height:1.1;margin:0}
+.wrap{padding-inline:var(--m)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:var(--accent-ink)}
+.skip{position:absolute;left:-999px}.skip:focus{left:var(--m);top:10px;background:var(--accent);color:var(--accent-ink);padding:8px 12px;z-index:9}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero{padding-top:20px;padding-bottom:48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:var(--step-small)}.top .name{font-weight:500;margin:0}
+.band{margin-bottom:48px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--gap);font-size:var(--step-small);line-height:1.45}
+.band p,.band ul{margin:0;padding:0;list-style:none}
+.band .k{color:var(--muted)}
+.band .name{font-weight:500}
+.band .svc{grid-column:3/span 2}.band .stk{grid-column:5/span 2}
+.band .sub{grid-column:1/span 3}.band .svc{grid-column:4/span 2}.band .stk{grid-column:6/span 2}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:500;padding:9px 14px;border-radius:2px;transition:transform .2s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+h1{font-size:clamp(2.6rem,1rem + 7vw,8.4rem);line-height:1;letter-spacing:-.045em;margin:20px 0 28px;max-width:14ch}
+.band .sub{font-size:var(--step-lead);max-width:30ch;color:var(--muted);line-height:1.3}
+.sub b{color:var(--ink);font-weight:400}
+.sheet{display:flex;flex-wrap:wrap;gap:28px 22px}
+.run{display:flex;flex-direction:column;gap:6px;text-decoration:none;transition:opacity .24s var(--ease)}
+.run-t{font-size:var(--step-small);font-weight:500}
+.run-f{display:flex;gap:6px}
+.run-f img{height:92px;width:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.sheet:hover .run:not(:hover){opacity:.35}
+.sheet-desc{font-size:var(--step-small);color:var(--muted);min-height:1.5em;margin:18px 0 0}
+.work{display:grid;grid-template-columns:13% minmax(0,1fr);gap:var(--gap);padding-top:96px}
+.rail{position:sticky;top:20px;align-self:start}
+.rail h2{font-size:28px;margin-bottom:14px}
+.filters{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.filters button{all:unset;cursor:pointer;font-size:15px;color:var(--muted)}
+.filters button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.filters button:hover{color:var(--ink)}
+.list-p{display:flex;flex-direction:column;gap:110px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 36px;align-items:start;scroll-margin-top:20px}
+.proj[hidden]{display:none}
+.proj h3{font-size:var(--step-head);margin-bottom:14px}
+.proj-line{font-size:var(--step-lead);line-height:1.25;margin:0 0 16px}
+.proj-text p{margin:0 0 14px;max-width:46ch}
+.proj-stack{color:var(--muted);font-size:var(--step-small)}
+.proj-cap{grid-column:1/-1;display:flex;justify-content:space-between;font-size:var(--step-small);color:var(--muted);margin:0}
+.proj-cap span:first-child{color:var(--ink)}
+.stage{background:#000;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
+.stage video,.stage img{width:100%;height:100%;object-fit:contain}
+.stage-cap{font-size:var(--step-small);color:var(--muted);margin:8px 0 10px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px 8px}
+.thumb{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-width:0}
+.thumb img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;outline:2px solid transparent;outline-offset:-2px;transition:outline-color .2s}
+.thumb span{font-size:var(--step-small);color:var(--muted);line-height:1.3}
+.thumb.on img{outline-color:var(--accent)}
+.thumb.on span,.thumb:hover span{color:var(--ink)}
+.thumb:focus-visible{outline:2px solid var(--accent)}
+.small{padding-top:140px}
+.small h2,.vert h2{font-size:var(--step-head);margin-bottom:28px}
+.small-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap) 28px}
+.small-g figure{margin:0}
+.small-g img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#000}
+.small-g h3{font-size:var(--step-lead);margin:14px 0 6px}
+.small-g p{margin:0 0 8px}
+.motion{margin-top:140px;padding-block:96px;background:var(--field-1)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{aspect-ratio:16/9;overflow:hidden;position:relative;background:var(--surface)}
+.tile video{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
+.tile:hover video{transform:scale(1.06)}
+.tile .lbl{position:absolute;left:10px;bottom:8px;font-size:var(--step-small);color:#fff;background:#000;padding:2px 6px}
+.tile.txt{padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.tile.txt h2{font-size:clamp(1.5rem,1rem + 1.6vw,2.4rem)}
+.tile.txt p{margin:0;font-size:var(--step-small)}
+.tile.lime{background:var(--accent);color:var(--accent-ink)}
+.vert{padding-top:140px}
+.vert-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.vert figure{margin:0}
+.vert video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.vert figcaption{margin-top:10px}
+.vert figcaption b{font-weight:500;display:block}
+.vert figcaption span{color:var(--muted);font-size:var(--step-small)}
+.tools{margin-top:140px;padding-block:96px;background:var(--field-2);color:var(--field-2-ink)}
+.tools-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px}
+.tools h2{font-size:var(--step-head);margin-bottom:20px}
+.tools p.lead{font-size:var(--step-lead);line-height:1.3;margin:0;max-width:22ch}
+.groups{columns:2;column-gap:48px}
+.grp{break-inside:avoid;margin:0 0 36px;padding:0;list-style:none}
+.grp li{display:flex;justify-content:space-between;gap:16px;min-height:36px;align-items:baseline}
+.grp li.g{color:#4a554d;min-height:auto;margin-bottom:6px}
+.grp b{font-weight:500}
+.grp small{font-size:var(--step-small);color:#3f4a42;text-align:right}
+.about{padding-top:140px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.facts{grid-column:1/span 2;font-size:var(--step-small);display:flex;flex-direction:column;gap:14px}
+.facts p{margin:0}
+.facts span{display:block;color:var(--muted)}
+.bio-w{grid-column:3/-1}
+.bio{font-size:clamp(24px,2.5vw,38px);line-height:1.2;margin:0;color:var(--muted)}
+.bio b{color:var(--ink);font-weight:400}
+.bio + .bio{margin-top:1.2em}
+.contact{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);padding-block:140px 120px}
+.contact .say{grid-column:1/span 6;font-size:clamp(24px,2.6vw,36px);line-height:1.15;margin:0}
+.contact .act{grid-column:9/-1;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.contact .act p{margin:0;font-weight:500}
+.contact .act a{text-underline-offset:4px}
+.contact .act small{color:var(--muted);font-size:var(--step-small)}
+footer{padding-bottom:40px;font-size:var(--step-small);color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.js .rise{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .rise.in{opacity:1;transform:none}
+@media (max-width:1000px){
+ .band{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .band .svc,.band .stk{grid-column:auto}.band .sub{grid-column:1/-1}
+ .work{grid-template-columns:minmax(0,1fr);padding-top:72px}
+ .rail{position:static;display:flex;justify-content:space-between;align-items:baseline}
+ .rail h2{margin:0}
+ .filters{flex-direction:row;gap:16px}
+ .proj{grid-template-columns:minmax(0,1fr)}
+ .small-g{grid-template-columns:1fr 1fr}
+ .board{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tools-in{grid-template-columns:minmax(0,1fr)}
+ .tools p.lead{max-width:none}
+ .about,.contact{grid-template-columns:minmax(0,1fr)}
+ .facts,.bio-w,.contact .say,.contact .act{grid-column:1/-1}
+ .facts{flex-direction:row;flex-wrap:wrap;gap:20px;order:2}
+}
+@media (max-width:600px){
+ .run-f img{height:64px}
+ .run-f img:nth-child(n+3){display:none}
+ .small-g{grid-template-columns:minmax(0,1fr)}
+ .groups{columns:1}
+ .vert-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .vert-row figure:last-child{grid-column:1/-1;width:60%}
+ .thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .list-p{gap:80px}
+ .grp small{max-width:55%}
+ .bio{font-size:20px;line-height:1.3}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .js .rise{opacity:1;transform:none;transition:none}
+ .run,.btn,.tile video,.thumb img{transition:none}
+ .tile:hover video{transform:none}
+}</style>
+</head>
+<body id="top">
+<a class="skip" href="#work">Skip to the work</a>
+<header class="hero wrap">
+  <div class="top"><p class="name">Neal Wicke</p><a class="btn" href="#contact">Get in touch</a></div>
+  <h1>Things I built in my own time</h1>
+  <div class="band">
+    <p class="sub">Full-stack developer in Belgium. Four apps, four sites and a reel of motion work, <b>each with a real recording and screens.</b></p>
+    <ul class="svc"><li class="k">What I build</li><li>Laravel apps and APIs</li><li>Vue 3 front ends</li><li>AI agents and tools</li><li>3D scroll sites</li><li>Product videos</li></ul>
+    <ul class="stk"><li class="k">Daily stack</li><li>Laravel 13 · PHP 8.4</li><li>Vue 3 · Inertia · Tailwind 4</li><li>PostgreSQL · Docker</li><li>Claude Code · Blender</li></ul>
+  </div>
+  <nav class="sheet" aria-label="All projects"><a class="run" href="#animator-studio" data-desc="Animator Studio: Describe a video or a scroll site, and it gets built."><span class="run-t">Animator Studio</span><span class="run-f"><img src="../media/studio-01-new-design.jpg" alt="Animator Studio: Describe what to make" width="1440" height="900" loading="lazy" decoding="async"><img src="../media/studio-02-pluk.jpg" alt="Animator Studio: A generated soda site" width="1440" height="900" loading="lazy" decoding="async"><img src="../media/studio-03-pluk-scrolled.jpg" alt="Animator Studio: The can turns as you scroll" width="1440" height="900" loading="lazy" decoding="async"><img src="../media/studio-04-pluk-mobile.jpg" alt="Animator Studio: Mobile preview" width="1440" height="900" loading="lazy" decoding="async"></span></a><a class="run" href="#claude-os" data-desc="claude-os: Every decision I need to make, in one queue."><span class="run-t">claude-os</span><span class="run-f"><img src="../media/claude-os-01-queue.jpg" alt="claude-os: The decision queue" width="1440" height="900" loading="lazy" decoding="async"><img src="../media/claude-os-02-dinner.jpg" alt="claude-os: Dinner planner" width="1440" height="900" loading="lazy" decoding="async"><img src="../media/claude-os-03-dinner-week.jpg" alt="claude-os: The week's dinners" width="1440" height="900" loading="lazy" decoding="async"><img src="../media/claude-os-04-gym.jpg" alt="claude-os: Gym sessions" width="1440" height="900" loading="lazy" decoding="async"></span></a><a class="run" href="#leadflow" data-desc="Leadflow: The back office of my web studio, from lead to invoice."><span class="run-t">Leadflow</span><span class="run-f"><img src="../media/leadflow-01-today.jpg" alt="Leadflow: Today" width="1440" height="900" loading="lazy" decoding="async"><img src="../media/leadflow-02-leads.jpg" alt="Leadflow: Leads" width="1440" height="900" loading="lazy" decoding="async"><img src="../media/leadflow-03-pipeline.jpg" alt="Leadflow: Pipeline" width="1440" height="900" loading="lazy" decoding="async"><img src="../media/leadflow-04-outreach.jpg" alt="Leadflow: Outreach" width="1440" height="900" loading="lazy" decoding="async"></span></a><a class="run" href="#bijzaak" data-desc="Bijzaak: AI modules that do the paperwork for small businesses."><span class="run-t">Bijzaak</span><span class="run-f"><img src="../media/bijzaak-01-overview.jpg" alt="Bijzaak: Owner overview" width="1440" height="900" loading="lazy" decoding="async"><img src="../media/bijzaak-02-modules.jpg" alt="Bijzaak: Modules to switch on" width="1440" height="900" loading="lazy" decoding="async"><img src="../media/bijzaak-03-connections.jpg" alt="Bijzaak: Connections" width="1440" height="900" loading="lazy" decoding="async"><img src="../media/bijzaak-04-activity.jpg" alt="Bijzaak: Activity log" width="1440" height="900" loading="lazy" decoding="async"></span></a><a class="run" href="#portfolio" data-desc="Portfolio: My personal site: a 3D scene you scroll through."><span class="run-t">Portfolio</span><span class="run-f"><img src="../media/portfolio-01-hero.jpg" alt="Portfolio: Home" width="1440" height="900" loading="lazy" decoding="async"></span></a><a class="run" href="#corvane" data-desc="Corvane: A product site for a drone that does not exist."><span class="run-t">Corvane</span><span class="run-f"><img src="../media/corvane-01-hero.jpg" alt="Corvane: Hero" width="1440" height="900" loading="lazy" decoding="async"><img src="../media/corvane-02-s39.jpg" alt="Corvane: Intro" width="1440" height="900" loading="lazy" decoding="async"><img src="../media/corvane-03-s79.jpg" alt="Corvane: Capabilities" width="1440" height="900" loading="lazy" decoding="async"><img src="../media/corvane-04-s119.jpg" alt="Corvane: Flight clip" width="1440" height="900" loading="lazy" decoding="async"></span></a><a class="run" href="#pluk" data-desc="PLUK: A scroll site for a craft soda, made in Animator Studio."><span class="run-t">PLUK</span><span class="run-f"><img src="../media/pluk-01-hero.jpg" alt="PLUK: Hero" width="1440" height="900" loading="lazy" decoding="async"><img src="../media/pluk-02-s39.jpg" alt="PLUK: First flavour" width="1440" height="900" loading="lazy" decoding="async"><img src="../media/pluk-03-s79.jpg" alt="PLUK: The line-up" width="1440" height="900" loading="lazy" decoding="async"><img src="../media/pluk-04-end.jpg" alt="PLUK: End" width="1440" height="900" loading="lazy" decoding="async"></span></a><a class="run" href="#knights" data-desc="Knight sprites: Pick the armour and weapon, and the knight is put together."><span class="run-t">Knight sprites</span><span class="run-f"><img src="../media/knights-03-armor.jpg" alt="Knight sprites: Iron and gold, all eight directions" width="1440" height="900" loading="lazy" decoding="async"><img src="../media/knights-01-iron-sword.jpg" alt="Knight sprites: Iron armour, sword" width="1440" height="900" loading="lazy" decoding="async"><img src="../media/knights-02-gold-spear.jpg" alt="Knight sprites: Gold armour, spear" width="1440" height="900" loading="lazy" decoding="async"></span></a></nav>
+  <p class="sheet-desc" aria-hidden="true">Point at a project to read what it is. Click to open it.</p>
+</header>
+<main>
+<section class="work wrap" id="work" aria-labelledby="work-h">
+  <div class="rail"><h2 id="work-h">Work</h2>
+    <div class="filters" role="group" aria-label="Filter projects"><button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="apps">Apps</button><button type="button" aria-pressed="false" data-f="sites">Sites</button></div>
+  </div>
+  <div class="list-p">
+<article class="proj" id="animator-studio" data-kind="apps">
+  <div class="proj-text">
+    <h3>Animator Studio</h3>
+    <p class="proj-line">Describe a video or a scroll site, and it gets built.</p>
+    <p>You write what you want and add references. Claude Code builds it in a worker on my Mac, and the result appears in a live desktop and mobile preview beside the chat. Blender renders the 3D products, and Playwright and ffmpeg turn pages into videos.</p>
+    <p class="proj-stack">Laravel · Inertia · Vue 3 · TypeScript · Tailwind 4 · PostgreSQL · Docker · Claude Code · Blender · Playwright · ffmpeg</p>
+  </div>
+  <div class="viewer" data-viewer data-name="Animator Studio">
+  <div class="stage"><video src="../media/studio.mp4" poster="../media/studio-poster.jpg" muted loop playsinline autoplay controls preload="metadata" aria-label="Animator Studio recording"></video></div>
+  <p class="stage-cap" aria-live="polite">Animator Studio: recording</p>
+  <div class="thumbs" role="group" aria-label="Animator Studio screens"><button type="button" class="thumb on" aria-pressed="true" data-kind="video" data-src="../media/studio.mp4" data-poster="../media/studio-poster.jpg" data-cap="Recording"><img src="../media/studio-poster.jpg" alt="" width="160" height="100" loading="lazy"><span>Recording</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/studio-01-new-design.jpg" data-poster="../media/studio-01-new-design.jpg" data-cap="Describe what to make"><img src="../media/studio-01-new-design.jpg" alt="" width="160" height="100" loading="lazy"><span>Describe what to make</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/studio-02-pluk.jpg" data-poster="../media/studio-02-pluk.jpg" data-cap="A generated soda site"><img src="../media/studio-02-pluk.jpg" alt="" width="160" height="100" loading="lazy"><span>A generated soda site</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/studio-03-pluk-scrolled.jpg" data-poster="../media/studio-03-pluk-scrolled.jpg" data-cap="The can turns as you scroll"><img src="../media/studio-03-pluk-scrolled.jpg" alt="" width="160" height="100" loading="lazy"><span>The can turns as you scroll</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/studio-04-pluk-mobile.jpg" data-poster="../media/studio-04-pluk-mobile.jpg" data-cap="Mobile preview"><img src="../media/studio-04-pluk-mobile.jpg" alt="" width="160" height="100" loading="lazy"><span>Mobile preview</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/studio-05-corvane.jpg" data-poster="../media/studio-05-corvane.jpg" data-cap="A drone product site"><img src="../media/studio-05-corvane.jpg" alt="" width="160" height="100" loading="lazy"><span>A drone product site</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/studio-06-corvane-scrolled.jpg" data-poster="../media/studio-06-corvane-scrolled.jpg" data-cap="Scrolled to the specs"><img src="../media/studio-06-corvane-scrolled.jpg" alt="" width="160" height="100" loading="lazy"><span>Scrolled to the specs</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/studio-08-hero-loop.jpg" data-poster="../media/studio-08-hero-loop.jpg" data-cap="A generated hero loop"><img src="../media/studio-08-hero-loop.jpg" alt="" width="160" height="100" loading="lazy"><span>A generated hero loop</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/studio-07-templates.jpg" data-poster="../media/studio-07-templates.jpg" data-cap="Templates"><img src="../media/studio-07-templates.jpg" alt="" width="160" height="100" loading="lazy"><span>Templates</span></button></div>
+</div>
+  <p class="proj-cap"><span>Animator Studio</span><span>AI design studio</span><span>2026</span></p>
+</article>
+<article class="proj" id="claude-os" data-kind="apps">
+  <div class="proj-text">
+    <h3>claude-os</h3>
+    <p class="proj-line">Every decision I need to make, in one queue.</p>
+    <p>Tasks from work and from home become rows in one ranked list. Claude agents do the work and I give the verdicts, all from the keyboard. It also plans the week's dinners and my gym sessions. It runs on one Mac and is only reachable over Tailscale. 790+ commits since August.</p>
+    <p class="proj-stack">Laravel · Inertia · Vue 3 · Tailwind 4 · PostgreSQL 18 + pgvector · Claude Code agents · launchd · Tailscale</p>
+  </div>
+  <div class="viewer" data-viewer data-name="claude-os">
+  <div class="stage"><video src="../media/claude-os.mp4" poster="../media/claude-os-poster.jpg" muted loop playsinline autoplay controls preload="metadata" aria-label="claude-os recording"></video></div>
+  <p class="stage-cap" aria-live="polite">claude-os: recording</p>
+  <div class="thumbs" role="group" aria-label="claude-os screens"><button type="button" class="thumb on" aria-pressed="true" data-kind="video" data-src="../media/claude-os.mp4" data-poster="../media/claude-os-poster.jpg" data-cap="Recording"><img src="../media/claude-os-poster.jpg" alt="" width="160" height="100" loading="lazy"><span>Recording</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/claude-os-01-queue.jpg" data-poster="../media/claude-os-01-queue.jpg" data-cap="The decision queue"><img src="../media/claude-os-01-queue.jpg" alt="" width="160" height="100" loading="lazy"><span>The decision queue</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/claude-os-02-dinner.jpg" data-poster="../media/claude-os-02-dinner.jpg" data-cap="Dinner planner"><img src="../media/claude-os-02-dinner.jpg" alt="" width="160" height="100" loading="lazy"><span>Dinner planner</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/claude-os-03-dinner-week.jpg" data-poster="../media/claude-os-03-dinner-week.jpg" data-cap="The week's dinners"><img src="../media/claude-os-03-dinner-week.jpg" alt="" width="160" height="100" loading="lazy"><span>The week's dinners</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/claude-os-04-gym.jpg" data-poster="../media/claude-os-04-gym.jpg" data-cap="Gym sessions"><img src="../media/claude-os-04-gym.jpg" alt="" width="160" height="100" loading="lazy"><span>Gym sessions</span></button></div>
+</div>
+  <p class="proj-cap"><span>claude-os</span><span>personal operating system</span><span>2026</span></p>
+</article>
+<article class="proj" id="leadflow" data-kind="apps">
+  <div class="proj-text">
+    <h3>Leadflow</h3>
+    <p class="proj-line">The back office of my web studio, from lead to invoice.</p>
+    <p>Finds local businesses that need a website, tracks them through a pipeline, plans the outreach, and handles invoices, care plans and income. Customer names, emails and phone numbers in these recordings are replaced with sample data.</p>
+    <p class="proj-stack">Laravel · Fortify + passkeys · Inertia · Vue 3 · TypeScript · shadcn-vue · Tailwind 4 · Wayfinder</p>
+  </div>
+  <div class="viewer" data-viewer data-name="Leadflow">
+  <div class="stage"><video src="../media/leadflow.mp4" poster="../media/leadflow-poster.jpg" muted loop playsinline autoplay controls preload="metadata" aria-label="Leadflow recording"></video></div>
+  <p class="stage-cap" aria-live="polite">Leadflow: recording</p>
+  <div class="thumbs" role="group" aria-label="Leadflow screens"><button type="button" class="thumb on" aria-pressed="true" data-kind="video" data-src="../media/leadflow.mp4" data-poster="../media/leadflow-poster.jpg" data-cap="Recording"><img src="../media/leadflow-poster.jpg" alt="" width="160" height="100" loading="lazy"><span>Recording</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/leadflow-01-today.jpg" data-poster="../media/leadflow-01-today.jpg" data-cap="Today"><img src="../media/leadflow-01-today.jpg" alt="" width="160" height="100" loading="lazy"><span>Today</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/leadflow-02-leads.jpg" data-poster="../media/leadflow-02-leads.jpg" data-cap="Leads"><img src="../media/leadflow-02-leads.jpg" alt="" width="160" height="100" loading="lazy"><span>Leads</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/leadflow-03-pipeline.jpg" data-poster="../media/leadflow-03-pipeline.jpg" data-cap="Pipeline"><img src="../media/leadflow-03-pipeline.jpg" alt="" width="160" height="100" loading="lazy"><span>Pipeline</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/leadflow-04-outreach.jpg" data-poster="../media/leadflow-04-outreach.jpg" data-cap="Outreach"><img src="../media/leadflow-04-outreach.jpg" alt="" width="160" height="100" loading="lazy"><span>Outreach</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/leadflow-05-invoices.jpg" data-poster="../media/leadflow-05-invoices.jpg" data-cap="Invoices"><img src="../media/leadflow-05-invoices.jpg" alt="" width="160" height="100" loading="lazy"><span>Invoices</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/leadflow-06-income.jpg" data-poster="../media/leadflow-06-income.jpg" data-cap="Income"><img src="../media/leadflow-06-income.jpg" alt="" width="160" height="100" loading="lazy"><span>Income</span></button></div>
+</div>
+  <p class="proj-cap"><span>Leadflow</span><span>studio back office</span><span>2026</span></p>
+</article>
+<article class="proj" id="bijzaak" data-kind="apps">
+  <div class="proj-text">
+    <h3>Bijzaak</h3>
+    <p class="proj-line">AI modules that do the paperwork for small businesses.</p>
+    <p>Each module drafts a piece of work, and the owner approves it before anything goes out. The overview shows the time saved and what the AI cost. These recordings show a fresh demo business, before any module is switched on.</p>
+    <p class="proj-stack">Laravel · Inertia · Vue 3 · Pinia · PostgreSQL · Claude</p>
+  </div>
+  <div class="viewer" data-viewer data-name="Bijzaak">
+  <div class="stage"><video src="../media/bijzaak.mp4" poster="../media/bijzaak-poster.jpg" muted loop playsinline autoplay controls preload="metadata" aria-label="Bijzaak recording"></video></div>
+  <p class="stage-cap" aria-live="polite">Bijzaak: recording</p>
+  <div class="thumbs" role="group" aria-label="Bijzaak screens"><button type="button" class="thumb on" aria-pressed="true" data-kind="video" data-src="../media/bijzaak.mp4" data-poster="../media/bijzaak-poster.jpg" data-cap="Recording"><img src="../media/bijzaak-poster.jpg" alt="" width="160" height="100" loading="lazy"><span>Recording</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/bijzaak-01-overview.jpg" data-poster="../media/bijzaak-01-overview.jpg" data-cap="Owner overview"><img src="../media/bijzaak-01-overview.jpg" alt="" width="160" height="100" loading="lazy"><span>Owner overview</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/bijzaak-02-modules.jpg" data-poster="../media/bijzaak-02-modules.jpg" data-cap="Modules to switch on"><img src="../media/bijzaak-02-modules.jpg" alt="" width="160" height="100" loading="lazy"><span>Modules to switch on</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/bijzaak-03-connections.jpg" data-poster="../media/bijzaak-03-connections.jpg" data-cap="Connections"><img src="../media/bijzaak-03-connections.jpg" alt="" width="160" height="100" loading="lazy"><span>Connections</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/bijzaak-04-activity.jpg" data-poster="../media/bijzaak-04-activity.jpg" data-cap="Activity log"><img src="../media/bijzaak-04-activity.jpg" alt="" width="160" height="100" loading="lazy"><span>Activity log</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/bijzaak-05-team.jpg" data-poster="../media/bijzaak-05-team.jpg" data-cap="Team"><img src="../media/bijzaak-05-team.jpg" alt="" width="160" height="100" loading="lazy"><span>Team</span></button></div>
+</div>
+  <p class="proj-cap"><span>Bijzaak</span><span>AI for small business</span><span>2026</span></p>
+</article>
+<article class="proj" id="portfolio" data-kind="sites">
+  <div class="proj-text">
+    <h3>Portfolio</h3>
+    <p class="proj-line">My personal site: a 3D scene you scroll through.</p>
+    <p>The page is one three.js scene. Scrolling moves the camera through it while the content slides in. Shown here on desktop and on a phone.</p>
+    <p class="proj-stack">Vue 3 · three.js (TresJS) · GSAP · Lenis · Tailwind · Vite</p>
+  </div>
+  <div class="viewer" data-viewer data-name="Portfolio">
+  <div class="stage"><video src="../media/portfolio-scroll-desktop.mp4" poster="../media/portfolio-scroll-desktop-poster.jpg" muted loop playsinline autoplay controls preload="metadata" aria-label="Portfolio recording"></video></div>
+  <p class="stage-cap" aria-live="polite">Portfolio: recording</p>
+  <div class="thumbs" role="group" aria-label="Portfolio screens"><button type="button" class="thumb on" aria-pressed="true" data-kind="video" data-src="../media/portfolio-scroll-desktop.mp4" data-poster="../media/portfolio-scroll-desktop-poster.jpg" data-cap="Recording"><img src="../media/portfolio-scroll-desktop-poster.jpg" alt="" width="160" height="100" loading="lazy"><span>Recording</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="video" data-src="../media/portfolio-scroll-mobile.mp4" data-poster="../media/portfolio-scroll-mobile-poster.jpg" data-cap="Phone scroll-through"><img src="../media/portfolio-scroll-mobile-poster.jpg" alt="" width="160" height="100" loading="lazy"><span>Phone scroll-through</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/portfolio-01-hero.jpg" data-poster="../media/portfolio-01-hero.jpg" data-cap="Home"><img src="../media/portfolio-01-hero.jpg" alt="" width="160" height="100" loading="lazy"><span>Home</span></button></div>
+</div>
+  <p class="proj-cap"><span>Portfolio</span><span>3D scroll site</span><span>2026</span></p>
+</article>
+<article class="proj" id="corvane" data-kind="sites">
+  <div class="proj-text">
+    <h3>Corvane</h3>
+    <p class="proj-line">A product site for a drone that does not exist.</p>
+    <p>Corvane is a made-up brand, built as a study. The drone is a real 3D model in the page, and the flight clips (bridge, plant, power line, survey) were rendered in Blender from Python scripts. They play as you scroll.</p>
+    <p class="proj-stack">three.js · GLTF · Blender (Python) · ffmpeg · HTML / CSS</p>
+  </div>
+  <div class="viewer" data-viewer data-name="Corvane">
+  <div class="stage"><video src="../media/corvane.mp4" poster="../media/corvane-poster.jpg" muted loop playsinline autoplay controls preload="metadata" aria-label="Corvane recording"></video></div>
+  <p class="stage-cap" aria-live="polite">Corvane: recording</p>
+  <div class="thumbs" role="group" aria-label="Corvane screens"><button type="button" class="thumb on" aria-pressed="true" data-kind="video" data-src="../media/corvane.mp4" data-poster="../media/corvane-poster.jpg" data-cap="Recording"><img src="../media/corvane-poster.jpg" alt="" width="160" height="100" loading="lazy"><span>Recording</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/corvane-01-hero.jpg" data-poster="../media/corvane-01-hero.jpg" data-cap="Hero"><img src="../media/corvane-01-hero.jpg" alt="" width="160" height="100" loading="lazy"><span>Hero</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/corvane-02-s39.jpg" data-poster="../media/corvane-02-s39.jpg" data-cap="Intro"><img src="../media/corvane-02-s39.jpg" alt="" width="160" height="100" loading="lazy"><span>Intro</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/corvane-03-s79.jpg" data-poster="../media/corvane-03-s79.jpg" data-cap="Capabilities"><img src="../media/corvane-03-s79.jpg" alt="" width="160" height="100" loading="lazy"><span>Capabilities</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/corvane-04-s119.jpg" data-poster="../media/corvane-04-s119.jpg" data-cap="Flight clip"><img src="../media/corvane-04-s119.jpg" alt="" width="160" height="100" loading="lazy"><span>Flight clip</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/corvane-05-s159.jpg" data-poster="../media/corvane-05-s159.jpg" data-cap="Specs"><img src="../media/corvane-05-s159.jpg" alt="" width="160" height="100" loading="lazy"><span>Specs</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/corvane-06-end.jpg" data-poster="../media/corvane-06-end.jpg" data-cap="End"><img src="../media/corvane-06-end.jpg" alt="" width="160" height="100" loading="lazy"><span>End</span></button></div>
+</div>
+  <p class="proj-cap"><span>Corvane</span><span>drone product site</span><span>2026</span></p>
+</article>
+<article class="proj" id="pluk" data-kind="sites">
+  <div class="proj-text">
+    <h3>PLUK</h3>
+    <p class="proj-line">A scroll site for a craft soda, made in Animator Studio.</p>
+    <p>The can is rendered in Blender with its label set in real fonts. It turns as you scroll and every flavour brings its own colour. Animator Studio also cut a vertical reel from the same renders.</p>
+    <p class="proj-stack">Blender · three.js · GSAP · Playwright · ffmpeg</p>
+  </div>
+  <div class="viewer" data-viewer data-name="PLUK">
+  <div class="stage"><video src="../media/pluk.mp4" poster="../media/pluk-poster.jpg" muted loop playsinline autoplay controls preload="metadata" aria-label="PLUK recording"></video></div>
+  <p class="stage-cap" aria-live="polite">PLUK: recording</p>
+  <div class="thumbs" role="group" aria-label="PLUK screens"><button type="button" class="thumb on" aria-pressed="true" data-kind="video" data-src="../media/pluk.mp4" data-poster="../media/pluk-poster.jpg" data-cap="Recording"><img src="../media/pluk-poster.jpg" alt="" width="160" height="100" loading="lazy"><span>Recording</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="video" data-src="../media/pluk-reel.mp4" data-poster="../media/pluk-reel.jpg" data-cap="Vertical reel"><img src="../media/pluk-reel.jpg" alt="" width="160" height="100" loading="lazy"><span>Vertical reel</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/pluk-01-hero.jpg" data-poster="../media/pluk-01-hero.jpg" data-cap="Hero"><img src="../media/pluk-01-hero.jpg" alt="" width="160" height="100" loading="lazy"><span>Hero</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/pluk-02-s39.jpg" data-poster="../media/pluk-02-s39.jpg" data-cap="First flavour"><img src="../media/pluk-02-s39.jpg" alt="" width="160" height="100" loading="lazy"><span>First flavour</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/pluk-03-s79.jpg" data-poster="../media/pluk-03-s79.jpg" data-cap="The line-up"><img src="../media/pluk-03-s79.jpg" alt="" width="160" height="100" loading="lazy"><span>The line-up</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/pluk-04-end.jpg" data-poster="../media/pluk-04-end.jpg" data-cap="End"><img src="../media/pluk-04-end.jpg" alt="" width="160" height="100" loading="lazy"><span>End</span></button></div>
+</div>
+  <p class="proj-cap"><span>PLUK</span><span>soda scroll site</span><span>2026</span></p>
+</article>
+<article class="proj" id="knights" data-kind="sites">
+  <div class="proj-text">
+    <h3>Knight sprites</h3>
+    <p class="proj-line">Pick the armour and weapon, and the knight is put together.</p>
+    <p>A sprite builder for a small game. Armour, weapon, body and animation are layered from separate sheets, and a Python script exports the finished sheets.</p>
+    <p class="proj-stack">Python · HTML canvas · pixel art</p>
+  </div>
+  <div class="viewer" data-viewer data-name="Knight sprites">
+  <div class="stage"><video src="../media/knights.mp4" poster="../media/knights-poster.jpg" muted loop playsinline autoplay controls preload="metadata" aria-label="Knight sprites recording"></video></div>
+  <p class="stage-cap" aria-live="polite">Knight sprites: recording</p>
+  <div class="thumbs" role="group" aria-label="Knight sprites screens"><button type="button" class="thumb on" aria-pressed="true" data-kind="video" data-src="../media/knights.mp4" data-poster="../media/knights-poster.jpg" data-cap="Recording"><img src="../media/knights-poster.jpg" alt="" width="160" height="100" loading="lazy"><span>Recording</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/knights-03-armor.jpg" data-poster="../media/knights-03-armor.jpg" data-cap="Iron and gold, all eight directions"><img src="../media/knights-03-armor.jpg" alt="" width="160" height="100" loading="lazy"><span>Iron and gold, all eight directions</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/knights-01-iron-sword.jpg" data-poster="../media/knights-01-iron-sword.jpg" data-cap="Iron armour, sword"><img src="../media/knights-01-iron-sword.jpg" alt="" width="160" height="100" loading="lazy"><span>Iron armour, sword</span></button><button type="button" class="thumb" aria-pressed="false" data-kind="img" data-src="../media/knights-02-gold-spear.jpg" data-poster="../media/knights-02-gold-spear.jpg" data-cap="Gold armour, spear"><img src="../media/knights-02-gold-spear.jpg" alt="" width="160" height="100" loading="lazy"><span>Gold armour, spear</span></button></div>
+</div>
+  <p class="proj-cap"><span>Knight sprites</span><span>sprite generator</span><span>2026</span></p>
+</article>
+  </div>
+</section>
+<section class="small wrap" aria-labelledby="small-h">
+  <h2 id="small-h">Smaller tools</h2>
+  <div class="small-g"><figure><img src="../media/ragdemo-01-dashboard.jpg" alt="PDF assistant" width="1440" height="900" loading="lazy" decoding="async"><figcaption><h3>PDF assistant</h3><p>Upload a PDF and ask it a question. The answer cites its pages, and everything runs on a local model.</p><p class="proj-stack">Laravel · Vue 3 · Ollama · pgvector</p></figcaption></figure><figure><img src="../media/review-01-mail.jpg" alt="Review Requests" width="1440" height="900" loading="lazy" decoding="async"><figcaption><h3>Review Requests</h3><p>Sends a customer a Google review request a few hours after their visit. An API and a scheduler, sold as a subscription.</p><p class="proj-stack">Laravel · Sanctum · Mailgun · scheduler</p></figcaption></figure><figure><img src="../media/pitchboard-01-terminal.jpg" alt="pitchboard" width="1440" height="900" loading="lazy" decoding="async"><figcaption><h3>pitchboard</h3><p>A command-line tool that prints where a project stands: slices, tickets and what is left. Built by agents, one slice at a time.</p><p class="proj-stack">Node · no dependencies · node --test</p></figcaption></figure></div>
+</section>
+<section class="motion" aria-labelledby="motion-h"><div class="wrap">
+  <div class="board">
+    <div class="tile txt"><h2 id="motion-h">Hero loops</h2><p>Website hero animations, drawn in code on a canvas and rendered to MP4 with my own animator skill.</p></div>
+    <div class="tile"><video src="../media/loop-atelier-swiss.mp4" poster="../media/loop-atelier-swiss.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Atelier hero loop"></video><span class="lbl">Atelier</span></div><div class="tile"><video src="../media/loop-halo-aurora.mp4" poster="../media/loop-halo-aurora.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Halo hero loop"></video><span class="lbl">Halo</span></div><div class="tile"><video src="../media/loop-moss-kinetic.mp4" poster="../media/loop-moss-kinetic.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Moss hero loop"></video><span class="lbl">Moss</span></div><div class="tile"><video src="../media/loop-relay-dark.mp4" poster="../media/loop-relay-dark.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Relay hero loop"></video><span class="lbl">Relay</span></div><div class="tile"><video src="../media/loop-stack-fan.mp4" poster="../media/loop-stack-fan.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Stack hero loop"></video><span class="lbl">Stack</span></div><div class="tile"><video src="../media/loop-tally-bento.mp4" poster="../media/loop-tally-bento.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Tally hero loop"></video><span class="lbl">Tally</span></div>
+    <div class="tile txt lime"><p>Six styles, eight seconds each, one script per loop. No stock footage, no templates.</p><p>Canvas · ffmpeg · Playwright</p></div>
+  </div>
+</div></section>
+<section class="vert wrap" aria-labelledby="vert-h">
+  <h2 id="vert-h">Vertical videos</h2>
+  <div class="vert-row">
+    <figure><video src="../media/made-in-code.mp4" poster="../media/made-in-code.jpg" controls playsinline preload="none" aria-label="Made in code reel"></video><figcaption><b>Made in code</b><span>60 seconds. Picture and soundtrack both generated in code. Sound on.</span></figcaption></figure>
+    <figure><video src="../media/pluk-reel.mp4" poster="../media/pluk-reel.jpg" muted loop playsinline autoplay preload="metadata" aria-label="PLUK reel"></video><figcaption><b>PLUK reel</b><span>Cut by Animator Studio from the Blender renders.</span></figcaption></figure>
+    <figure><video src="../media/portfolio-scroll-mobile.mp4" poster="../media/portfolio-scroll-mobile-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Portfolio on a phone"></video><figcaption><b>Portfolio on a phone</b><span>The 3D scroll site at phone size.</span></figcaption></figure>
+  </div>
+</section>
+<section class="tools" aria-labelledby="tools-h"><div class="wrap tools-in">
+  <div><h2 id="tools-h">Tools I use</h2><p class="lead">The stack behind everything on this page, and what each part does.</p></div>
+  <div class="groups"><ul class="grp"><li class="g">AI</li><li><b>Claude Code</b><small>builds, reviews and runs my agents</small></li><li><b>ElevenLabs</b><small>voice-overs for videos</small></li><li><b>Higgsfield</b><small>generated images and video</small></li><li><b>Ollama</b><small>local models, no cloud</small></li></ul><ul class="grp"><li class="g">3D and video</li><li><b>Blender</b><small>product renders and flight clips, scripted in Python</small></li><li><b>three.js / TresJS</b><small>3D in the browser</small></li><li><b>GSAP + Lenis</b><small>scroll animation</small></li><li><b>Playwright</b><small>every recording on this page</small></li><li><b>ffmpeg</b><small>encoding and cutting</small></li></ul><ul class="grp"><li class="g">Back end</li><li><b>Laravel 13 / PHP 8.4</b><small>every app here</small></li><li><b>PostgreSQL + pgvector</b><small>data and search</small></li><li><b>Pest</b><small>tests</small></li><li><b>Mailgun</b><small>transactional mail</small></li><li><b>Sanctum / Passport / Fortify</b><small>auth</small></li></ul><ul class="grp"><li class="g">Front end</li><li><b>Vue 3 + Inertia</b><small>the app screens</small></li><li><b>Pinia</b><small>state</small></li><li><b>TypeScript</b><small>types</small></li><li><b>Tailwind 4 + shadcn-vue</b><small>styling and components</small></li><li><b>Vite</b><small>builds</small></li></ul><ul class="grp"><li class="g">Running it</li><li><b>Docker</b><small>every project</small></li><li><b>Hetzner + Caddy</b><small>hosting and HTTPS</small></li><li><b>Tailscale</b><small>private apps</small></li><li><b>GitHub</b><small>code and pull requests</small></li></ul></div>
+</div></section>
+<section class="about wrap" aria-labelledby="about-h">
+  <h2 id="about-h" class="vh">About</h2>
+  <div class="facts"><p><span>Based in</span>Belgium</p><p><span>Works in</span>English and Dutch</p><p><span>Code</span><a href="https://github.com/WickeNeal">github.com/WickeNeal</a></p></div>
+  <div class="bio-w">
+  <p class="bio"><b>I'm Neal, a full-stack developer.</b> By day I build an applicant tracking system in Laravel and Vue. At night I build the tools I wish existed.</p>
+  <p class="bio">I work with Claude Code every day: I set the plan and the standard, and I review every line.</p>
+  </div>
+</section>
+<section class="contact wrap" id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h" class="say">Hiring for Laravel, Vue or AI tooling? I'd like to hear about it.</h2>
+  <div class="act"><p>Want to see something live?</p><a href="https://github.com/WickeNeal">GitHub: WickeNeal</a><a href="#top">Back to the top</a><small>Belgium · I usually reply within a day</small></div>
+</section>
+</main>
+<footer class="wrap"><span>Neal Wicke, 2026</span><span>Recorded with Playwright, encoded with ffmpeg. Leadflow shows sample data.</span></footer>
+<script>
+document.documentElement.classList.add('js');
+const desc=document.querySelector('.sheet-desc');const def=desc.textContent;
+document.querySelectorAll('.run').forEach(r=>{const on=()=>desc.textContent=r.dataset.desc,off=()=>desc.textContent=def;r.addEventListener('mouseenter',on);r.addEventListener('mouseleave',off);r.addEventListener('focus',on);r.addEventListener('blur',off);});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-viewer]').forEach(v=>{const stage=v.querySelector('.stage'),cap=v.querySelector('.stage-cap'),name=v.dataset.name;
+ v.querySelectorAll('.thumb').forEach(t=>t.addEventListener('click',()=>{v.querySelectorAll('.thumb').forEach(o=>{o.classList.toggle('on',o===t);o.setAttribute('aria-pressed',String(o===t))});
+  let el;if(t.dataset.kind==='video'){el=document.createElement('video');Object.assign(el,{src:t.dataset.src,poster:t.dataset.poster,muted:true,loop:true,playsInline:true,controls:true});el.setAttribute('aria-label',name+': '+t.dataset.cap);if(!reduce)el.play().catch(()=>{});}else{el=document.createElement('img');el.src=t.dataset.src;el.alt=name+': '+t.dataset.cap;}
+  stage.replaceChildren(el);cap.textContent=name+': '+t.dataset.cap.toLowerCase();}));});
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));const f=b.dataset.f;document.querySelectorAll('.proj').forEach(p=>p.hidden=f!=='all'&&p.dataset.kind!==f);}));
+document.querySelectorAll('.proj,.small-g figure,.vert figure,.tile,.grp').forEach(e=>e.classList.add('rise'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rise').forEach(e=>reduce?e.classList.add('in'):io.observe(e));
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!reduce)v.play().catch(()=>{})}else v.pause()}),{threshold:.2});
+document.querySelectorAll('video[autoplay]').forEach(v=>{if(reduce){v.removeAttribute('autoplay');v.pause()}vio.observe(v)});
+</script>
+</body>
+</html>

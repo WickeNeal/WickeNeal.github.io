@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Neal Wicke · Things I built</title>
+<meta name="description" content="Neal Wicke, full-stack developer in Belgium: apps, 3D scroll sites and motion work, each with a real recording.">
+<meta property="og:title" content="Neal Wicke · Things I built">
+<meta property="og:image" content="../media/studio-poster.jpg">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="epic.css">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.js","three/addons/":"../vendor/three/addons/"}}</script>
+</head>
+<body>
+<a class="skip" href="#animator-studio">Skip to the work</a>
+<header class="nav">
+  <a class="nav-name" href="#top">Neal Wicke</a>
+  <nav aria-label="Sections"><a href="#animator-studio">Work</a><a href="#motion">Motion</a><a href="#tools">Tools</a><a href="#contact" class="nav-cta">Contact</a></nav>
+</header>
+<main>
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="hero-sticky">
+    <canvas class="gl" aria-hidden="true"></canvas>
+    <div class="hero-fallback" aria-hidden="true"><img src="../tex/studio.jpg" alt="" width="640" height="400"><img src="../tex/claude-os.jpg" alt="" width="640" height="400"><img src="../tex/leadflow.jpg" alt="" width="640" height="400"><img src="../tex/bijzaak.jpg" alt="" width="640" height="400"><img src="../tex/corvane.jpg" alt="" width="640" height="400"><img src="../tex/pluk.jpg" alt="" width="640" height="400"><img src="../tex/knights.jpg" alt="" width="640" height="400"><img src="../tex/portfolio-scroll-desktop.jpg" alt="" width="640" height="400"><img src="../tex/loop-atelier-swiss.jpg" alt="" width="640" height="400"><img src="../tex/loop-halo-aurora.jpg" alt="" width="640" height="400"><img src="../tex/loop-moss-kinetic.jpg" alt="" width="640" height="400"><img src="../tex/loop-relay-dark.jpg" alt="" width="640" height="400"><img src="../tex/loop-stack-fan.jpg" alt="" width="640" height="400"><img src="../tex/loop-tally-bento.jpg" alt="" width="640" height="400"></div>
+    <div class="hero-copy">
+      <h1 id="hero-h" class="hero-title"><span>Neal Wicke</span><span>after hours</span></h1>
+      <div class="hero-foot">
+        <div><p class="hero-sub">Full-stack developer in Belgium. Fourteen screens of apps, sites and motion I built in my own time. Scroll in.</p>
+        <p class="hero-actions"><a class="btn" href="#animator-studio">See the work</a><button type="button" class="btn ghost" data-reel hidden>Play the reel</button></p></div>
+        <p class="hero-hint" aria-hidden="true">Click any screen</p>
+      </div>
+    </div>
+    <p class="hero-label" aria-hidden="true"></p>
+  </div>
+</section>
+<section class="ch" id="animator-studio" aria-labelledby="animator-studio-h">
+  <div class="ch-stage">
+    <div class="ch-media"><video src="../media/studio.mp4" poster="../media/studio-poster.jpg" muted loop playsinline preload="metadata" aria-label="Animator Studio recording"></video></div>
+    <div class="ch-text">
+      <p class="ch-tag">AI design studio · 2026</p>
+      <h2 id="animator-studio-h" class="ch-title">Animator Studio</h2>
+      <p class="ch-line">Describe a video or a scroll site, and it gets built.</p>
+      <p class="ch-body">You write what you want and add references. Claude Code builds it in a worker on my Mac, and the result appears in a live desktop and mobile preview beside the chat. Blender renders the 3D products, and Playwright and ffmpeg turn pages into videos.</p>
+      <p class="ch-stack">Laravel · Inertia · Vue 3 · TypeScript · Tailwind 4 · PostgreSQL · Docker · Claude Code · Blender · Playwright · ffmpeg</p>
+      <div class="ch-thumbs" role="group" aria-label="Animator Studio screens"><button type="button" class="th on" aria-pressed="true" data-kind="video" data-src="../media/studio.mp4" data-poster="../media/studio-poster.jpg" aria-label="Show Recording"><img src="../media/studio-poster.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/studio-01-new-design.jpg" data-poster="../media/studio-01-new-design.jpg" aria-label="Show Describe what to make"><img src="../media/studio-01-new-design.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/studio-02-pluk.jpg" data-poster="../media/studio-02-pluk.jpg" aria-label="Show A generated soda site"><img src="../media/studio-02-pluk.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/studio-03-pluk-scrolled.jpg" data-poster="../media/studio-03-pluk-scrolled.jpg" aria-label="Show The can turns as you scroll"><img src="../media/studio-03-pluk-scrolled.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/studio-04-pluk-mobile.jpg" data-poster="../media/studio-04-pluk-mobile.jpg" aria-label="Show Mobile preview"><img src="../media/studio-04-pluk-mobile.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/studio-05-corvane.jpg" data-poster="../media/studio-05-corvane.jpg" aria-label="Show A drone product site"><img src="../media/studio-05-corvane.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/studio-06-corvane-scrolled.jpg" data-poster="../media/studio-06-corvane-scrolled.jpg" aria-label="Show Scrolled to the specs"><img src="../media/studio-06-corvane-scrolled.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/studio-08-hero-loop.jpg" data-poster="../media/studio-08-hero-loop.jpg" aria-label="Show A generated hero loop"><img src="../media/studio-08-hero-loop.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/studio-07-templates.jpg" data-poster="../media/studio-07-templates.jpg" aria-label="Show Templates"><img src="../media/studio-07-templates.jpg" alt="" width="160" height="100" loading="lazy"></button></div>
+    </div>
+  </div>
+</section>
+<section class="ch" id="claude-os" aria-labelledby="claude-os-h">
+  <div class="ch-stage">
+    <div class="ch-media"><video src="../media/claude-os.mp4" poster="../media/claude-os-poster.jpg" muted loop playsinline preload="metadata" aria-label="claude-os recording"></video></div>
+    <div class="ch-text">
+      <p class="ch-tag">personal operating system · 2026</p>
+      <h2 id="claude-os-h" class="ch-title">claude-os</h2>
+      <p class="ch-line">Every decision I need to make, in one queue.</p>
+      <p class="ch-body">Tasks from work and from home become rows in one ranked list. Claude agents do the work and I give the verdicts, all from the keyboard. It also plans the week's dinners and my gym sessions. It runs on one Mac and is only reachable over Tailscale. 790+ commits since August.</p>
+      <p class="ch-stack">Laravel · Inertia · Vue 3 · Tailwind 4 · PostgreSQL 18 + pgvector · Claude Code agents · launchd · Tailscale</p>
+      <div class="ch-thumbs" role="group" aria-label="claude-os screens"><button type="button" class="th on" aria-pressed="true" data-kind="video" data-src="../media/claude-os.mp4" data-poster="../media/claude-os-poster.jpg" aria-label="Show Recording"><img src="../media/claude-os-poster.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/claude-os-01-queue.jpg" data-poster="../media/claude-os-01-queue.jpg" aria-label="Show The decision queue"><img src="../media/claude-os-01-queue.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/claude-os-02-dinner.jpg" data-poster="../media/claude-os-02-dinner.jpg" aria-label="Show Dinner planner"><img src="../media/claude-os-02-dinner.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/claude-os-03-dinner-week.jpg" data-poster="../media/claude-os-03-dinner-week.jpg" aria-label="Show The week's dinners"><img src="../media/claude-os-03-dinner-week.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/claude-os-04-gym.jpg" data-poster="../media/claude-os-04-gym.jpg" aria-label="Show Gym sessions"><img src="../media/claude-os-04-gym.jpg" alt="" width="160" height="100" loading="lazy"></button></div>
+    </div>
+  </div>
+</section>
+<section class="ch" id="leadflow" aria-labelledby="leadflow-h">
+  <div class="ch-stage">
+    <div class="ch-media"><video src="../media/leadflow.mp4" poster="../media/leadflow-poster.jpg" muted loop playsinline preload="metadata" aria-label="Leadflow recording"></video></div>
+    <div class="ch-text">
+      <p class="ch-tag">studio back office · 2026</p>
+      <h2 id="leadflow-h" class="ch-title">Leadflow</h2>
+      <p class="ch-line">The back office of my web studio, from lead to invoice.</p>
+      <p class="ch-body">Finds local businesses that need a website, tracks them through a pipeline, plans the outreach, and handles invoices, care plans and income. Customer names, emails and phone numbers in these recordings are replaced with sample data.</p>
+      <p class="ch-stack">Laravel · Fortify + passkeys · Inertia · Vue 3 · TypeScript · shadcn-vue · Tailwind 4 · Wayfinder</p>
+      <div class="ch-thumbs" role="group" aria-label="Leadflow screens"><button type="button" class="th on" aria-pressed="true" data-kind="video" data-src="../media/leadflow.mp4" data-poster="../media/leadflow-poster.jpg" aria-label="Show Recording"><img src="../media/leadflow-poster.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/leadflow-01-today.jpg" data-poster="../media/leadflow-01-today.jpg" aria-label="Show Today"><img src="../media/leadflow-01-today.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/leadflow-02-leads.jpg" data-poster="../media/leadflow-02-leads.jpg" aria-label="Show Leads"><img src="../media/leadflow-02-leads.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/leadflow-03-pipeline.jpg" data-poster="../media/leadflow-03-pipeline.jpg" aria-label="Show Pipeline"><img src="../media/leadflow-03-pipeline.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/leadflow-04-outreach.jpg" data-poster="../media/leadflow-04-outreach.jpg" aria-label="Show Outreach"><img src="../media/leadflow-04-outreach.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/leadflow-05-invoices.jpg" data-poster="../media/leadflow-05-invoices.jpg" aria-label="Show Invoices"><img src="../media/leadflow-05-invoices.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/leadflow-06-income.jpg" data-poster="../media/leadflow-06-income.jpg" aria-label="Show Income"><img src="../media/leadflow-06-income.jpg" alt="" width="160" height="100" loading="lazy"></button></div>
+    </div>
+  </div>
+</section>
+<section class="ch" id="bijzaak" aria-labelledby="bijzaak-h">
+  <div class="ch-stage">
+    <div class="ch-media"><video src="../media/bijzaak.mp4" poster="../media/bijzaak-poster.jpg" muted loop playsinline preload="metadata" aria-label="Bijzaak recording"></video></div>
+    <div class="ch-text">
+      <p class="ch-tag">AI for small business · 2026</p>
+      <h2 id="bijzaak-h" class="ch-title">Bijzaak</h2>
+      <p class="ch-line">AI modules that do the paperwork for small businesses.</p>
+      <p class="ch-body">Each module drafts a piece of work, and the owner approves it before anything goes out. The overview shows the time saved and what the AI cost. These recordings show a fresh demo business, before any module is switched on.</p>
+      <p class="ch-stack">Laravel · Inertia · Vue 3 · Pinia · PostgreSQL · Claude</p>
+      <div class="ch-thumbs" role="group" aria-label="Bijzaak screens"><button type="button" class="th on" aria-pressed="true" data-kind="video" data-src="../media/bijzaak.mp4" data-poster="../media/bijzaak-poster.jpg" aria-label="Show Recording"><img src="../media/bijzaak-poster.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/bijzaak-01-overview.jpg" data-poster="../media/bijzaak-01-overview.jpg" aria-label="Show Owner overview"><img src="../media/bijzaak-01-overview.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/bijzaak-02-modules.jpg" data-poster="../media/bijzaak-02-modules.jpg" aria-label="Show Modules to switch on"><img src="../media/bijzaak-02-modules.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/bijzaak-03-connections.jpg" data-poster="../media/bijzaak-03-connections.jpg" aria-label="Show Connections"><img src="../media/bijzaak-03-connections.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/bijzaak-04-activity.jpg" data-poster="../media/bijzaak-04-activity.jpg" aria-label="Show Activity log"><img src="../media/bijzaak-04-activity.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/bijzaak-05-team.jpg" data-poster="../media/bijzaak-05-team.jpg" aria-label="Show Team"><img src="../media/bijzaak-05-team.jpg" alt="" width="160" height="100" loading="lazy"></button></div>
+    </div>
+  </div>
+</section>
+<section class="ch" id="portfolio" aria-labelledby="portfolio-h">
+  <div class="ch-stage">
+    <div class="ch-media"><video src="../media/portfolio-scroll-desktop.mp4" poster="../media/portfolio-scroll-desktop-poster.jpg" muted loop playsinline preload="metadata" aria-label="Portfolio recording"></video></div>
+    <div class="ch-text">
+      <p class="ch-tag">3D scroll site · 2026</p>
+      <h2 id="portfolio-h" class="ch-title">Portfolio</h2>
+      <p class="ch-line">My personal site: a 3D scene you scroll through.</p>
+      <p class="ch-body">The page is one three.js scene. Scrolling moves the camera through it while the content slides in. Shown here on desktop and on a phone.</p>
+      <p class="ch-stack">Vue 3 · three.js (TresJS) · GSAP · Lenis · Tailwind · Vite</p>
+      <div class="ch-thumbs" role="group" aria-label="Portfolio screens"><button type="button" class="th on" aria-pressed="true" data-kind="video" data-src="../media/portfolio-scroll-desktop.mp4" data-poster="../media/portfolio-scroll-desktop-poster.jpg" aria-label="Show Recording"><img src="../media/portfolio-scroll-desktop-poster.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="video" data-src="../media/portfolio-scroll-mobile.mp4" data-poster="../media/portfolio-scroll-mobile-poster.jpg" aria-label="Show Phone scroll-through"><img src="../media/portfolio-scroll-mobile-poster.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/portfolio-01-hero.jpg" data-poster="../media/portfolio-01-hero.jpg" aria-label="Show Home"><img src="../media/portfolio-01-hero.jpg" alt="" width="160" height="100" loading="lazy"></button></div>
+    </div>
+  </div>
+</section>
+<section class="ch" id="corvane" aria-labelledby="corvane-h">
+  <div class="ch-stage">
+    <div class="ch-media"><video src="../media/corvane.mp4" poster="../media/corvane-poster.jpg" muted loop playsinline preload="metadata" aria-label="Corvane recording"></video></div>
+    <div class="ch-text">
+      <p class="ch-tag">drone product site · 2026</p>
+      <h2 id="corvane-h" class="ch-title">Corvane</h2>
+      <p class="ch-line">A product site for a drone that does not exist.</p>
+      <p class="ch-body">Corvane is a made-up brand, built as a study. The drone is a real 3D model in the page, and the flight clips (bridge, plant, power line, survey) were rendered in Blender from Python scripts. They play as you scroll.</p>
+      <p class="ch-stack">three.js · GLTF · Blender (Python) · ffmpeg · HTML / CSS</p>
+      <div class="ch-thumbs" role="group" aria-label="Corvane screens"><button type="button" class="th on" aria-pressed="true" data-kind="video" data-src="../media/corvane.mp4" data-poster="../media/corvane-poster.jpg" aria-label="Show Recording"><img src="../media/corvane-poster.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/corvane-01-hero.jpg" data-poster="../media/corvane-01-hero.jpg" aria-label="Show Hero"><img src="../media/corvane-01-hero.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/corvane-02-s39.jpg" data-poster="../media/corvane-02-s39.jpg" aria-label="Show Intro"><img src="../media/corvane-02-s39.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/corvane-03-s79.jpg" data-poster="../media/corvane-03-s79.jpg" aria-label="Show Capabilities"><img src="../media/corvane-03-s79.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/corvane-04-s119.jpg" data-poster="../media/corvane-04-s119.jpg" aria-label="Show Flight clip"><img src="../media/corvane-04-s119.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/corvane-05-s159.jpg" data-poster="../media/corvane-05-s159.jpg" aria-label="Show Specs"><img src="../media/corvane-05-s159.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/corvane-06-end.jpg" data-poster="../media/corvane-06-end.jpg" aria-label="Show End"><img src="../media/corvane-06-end.jpg" alt="" width="160" height="100" loading="lazy"></button></div>
+    </div>
+  </div>
+</section>
+<section class="ch" id="pluk" aria-labelledby="pluk-h">
+  <div class="ch-stage">
+    <div class="ch-media"><video src="../media/pluk.mp4" poster="../media/pluk-poster.jpg" muted loop playsinline preload="metadata" aria-label="PLUK recording"></video></div>
+    <div class="ch-text">
+      <p class="ch-tag">soda scroll site · 2026</p>
+      <h2 id="pluk-h" class="ch-title">PLUK</h2>
+      <p class="ch-line">A scroll site for a craft soda, made in Animator Studio.</p>
+      <p class="ch-body">The can is rendered in Blender with its label set in real fonts. It turns as you scroll and every flavour brings its own colour. Animator Studio also cut a vertical reel from the same renders.</p>
+      <p class="ch-stack">Blender · three.js · GSAP · Playwright · ffmpeg</p>
+      <div class="ch-thumbs" role="group" aria-label="PLUK screens"><button type="button" class="th on" aria-pressed="true" data-kind="video" data-src="../media/pluk.mp4" data-poster="../media/pluk-poster.jpg" aria-label="Show Recording"><img src="../media/pluk-poster.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="video" data-src="../media/pluk-reel.mp4" data-poster="../media/pluk-reel.jpg" aria-label="Show Vertical reel"><img src="../media/pluk-reel.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/pluk-01-hero.jpg" data-poster="../media/pluk-01-hero.jpg" aria-label="Show Hero"><img src="../media/pluk-01-hero.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/pluk-02-s39.jpg" data-poster="../media/pluk-02-s39.jpg" aria-label="Show First flavour"><img src="../media/pluk-02-s39.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/pluk-03-s79.jpg" data-poster="../media/pluk-03-s79.jpg" aria-label="Show The line-up"><img src="../media/pluk-03-s79.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/pluk-04-end.jpg" data-poster="../media/pluk-04-end.jpg" aria-label="Show End"><img src="../media/pluk-04-end.jpg" alt="" width="160" height="100" loading="lazy"></button></div>
+    </div>
+  </div>
+</section>
+<section class="ch" id="knights" aria-labelledby="knights-h">
+  <div class="ch-stage">
+    <div class="ch-media"><video src="../media/knights.mp4" poster="../media/knights-poster.jpg" muted loop playsinline preload="metadata" aria-label="Knight sprites recording"></video></div>
+    <div class="ch-text">
+      <p class="ch-tag">sprite generator · 2026</p>
+      <h2 id="knights-h" class="ch-title">Knight sprites</h2>
+      <p class="ch-line">Pick the armour and weapon, and the knight is put together.</p>
+      <p class="ch-body">A sprite builder for a small game. Armour, weapon, body and animation are layered from separate sheets, and a Python script exports the finished sheets.</p>
+      <p class="ch-stack">Python · HTML canvas · pixel art</p>
+      <div class="ch-thumbs" role="group" aria-label="Knight sprites screens"><button type="button" class="th on" aria-pressed="true" data-kind="video" data-src="../media/knights.mp4" data-poster="../media/knights-poster.jpg" aria-label="Show Recording"><img src="../media/knights-poster.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/knights-03-armor.jpg" data-poster="../media/knights-03-armor.jpg" aria-label="Show Iron and gold, all eight directions"><img src="../media/knights-03-armor.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/knights-01-iron-sword.jpg" data-poster="../media/knights-01-iron-sword.jpg" aria-label="Show Iron armour, sword"><img src="../media/knights-01-iron-sword.jpg" alt="" width="160" height="100" loading="lazy"></button><button type="button" class="th" aria-pressed="false" data-kind="img" data-src="../media/knights-02-gold-spear.jpg" data-poster="../media/knights-02-gold-spear.jpg" aria-label="Show Gold armour, spear"><img src="../media/knights-02-gold-spear.jpg" alt="" width="160" height="100" loading="lazy"></button></div>
+    </div>
+  </div>
+</section>
+<section class="small" aria-labelledby="small-h">
+  <h2 id="small-h" class="sec-title">Smaller tools</h2>
+  <div class="small-g"><figure class="card"><img src="../media/ragdemo-01-dashboard.jpg" alt="PDF assistant" width="1440" height="900" loading="lazy"><figcaption><h3>PDF assistant</h3><p>Upload a PDF and ask it a question. The answer cites its pages, and everything runs on a local model.</p><p class="ch-stack">Laravel · Vue 3 · Ollama · pgvector</p></figcaption></figure><figure class="card"><img src="../media/review-01-mail.jpg" alt="Review Requests" width="1440" height="900" loading="lazy"><figcaption><h3>Review Requests</h3><p>Sends a customer a Google review request a few hours after their visit. An API and a scheduler, sold as a subscription.</p><p class="ch-stack">Laravel · Sanctum · Mailgun · scheduler</p></figcaption></figure><figure class="card"><img src="../media/pitchboard-01-terminal.jpg" alt="pitchboard" width="1440" height="900" loading="lazy"><figcaption><h3>pitchboard</h3><p>A command-line tool that prints where a project stands: slices, tickets and what is left. Built by agents, one slice at a time.</p><p class="ch-stack">Node · no dependencies · node --test</p></figcaption></figure></div>
+</section>
+<section class="motion" id="motion" aria-labelledby="motion-h">
+  <h2 id="motion-h" class="sec-title">Motion, made in code</h2>
+  <p class="sec-sub">Website hero loops and reels, drawn on a canvas in code and rendered to MP4. No stock footage, no templates.</p>
+  <div class="loops"><figure class="loop"><video src="../media/loop-atelier-swiss.mp4" poster="../media/loop-atelier-swiss.jpg" muted loop playsinline preload="none" aria-label="Atelier hero loop"></video><figcaption>Atelier</figcaption></figure><figure class="loop"><video src="../media/loop-halo-aurora.mp4" poster="../media/loop-halo-aurora.jpg" muted loop playsinline preload="none" aria-label="Halo hero loop"></video><figcaption>Halo</figcaption></figure><figure class="loop"><video src="../media/loop-moss-kinetic.mp4" poster="../media/loop-moss-kinetic.jpg" muted loop playsinline preload="none" aria-label="Moss hero loop"></video><figcaption>Moss</figcaption></figure><figure class="loop"><video src="../media/loop-relay-dark.mp4" poster="../media/loop-relay-dark.jpg" muted loop playsinline preload="none" aria-label="Relay hero loop"></video><figcaption>Relay</figcaption></figure><figure class="loop"><video src="../media/loop-stack-fan.mp4" poster="../media/loop-stack-fan.jpg" muted loop playsinline preload="none" aria-label="Stack hero loop"></video><figcaption>Stack</figcaption></figure><figure class="loop"><video src="../media/loop-tally-bento.mp4" poster="../media/loop-tally-bento.jpg" muted loop playsinline preload="none" aria-label="Tally hero loop"></video><figcaption>Tally</figcaption></figure></div>
+  <div class="reels">
+    <figure><video src="../media/made-in-code.mp4" poster="../media/made-in-code.jpg" controls playsinline preload="none" aria-label="Made in code reel"></video><figcaption><b>Made in code</b><span>60 seconds. Picture and soundtrack both generated in code. Sound on.</span></figcaption></figure>
+    <figure><video src="../media/pluk-reel.mp4" poster="../media/pluk-reel.jpg" muted loop playsinline preload="none" aria-label="PLUK reel"></video><figcaption><b>PLUK reel</b><span>Cut by Animator Studio from Blender renders.</span></figcaption></figure>
+    <figure><video src="../media/portfolio-scroll-mobile.mp4" poster="../media/portfolio-scroll-mobile-poster.jpg" muted loop playsinline preload="none" aria-label="Portfolio on a phone"></video><figcaption><b>Portfolio on a phone</b><span>The 3D scroll site at phone size.</span></figcaption></figure>
+  </div>
+</section>
+<section class="tools" id="tools" aria-labelledby="tools-h">
+  <h2 id="tools-h" class="sec-title">The toolbox</h2>
+  <div class="marquee" aria-hidden="true"><div class="mq-row"><span>Claude Code</span><span>ElevenLabs</span><span>Higgsfield</span><span>Ollama</span><span>Blender</span><span>three.js / TresJS</span><span>GSAP + Lenis</span><span>Playwright</span><span>ffmpeg</span><span>Laravel 13 / PHP 8.4</span><span>PostgreSQL + pgvector</span><span>Pest</span></div><div class="mq-row rev"><span>Mailgun</span><span>Sanctum / Passport / Fortify</span><span>Vue 3 + Inertia</span><span>Pinia</span><span>TypeScript</span><span>Tailwind 4 + shadcn-vue</span><span>Vite</span><span>Docker</span><span>Hetzner + Caddy</span><span>Tailscale</span><span>GitHub</span><span>Claude Code</span><span>ElevenLabs</span><span>Higgsfield</span></div></div>
+  <div class="groups"><ul class="grp"><li class="g">AI</li><li><b>Claude Code</b><small>builds, reviews and runs my agents</small></li><li><b>ElevenLabs</b><small>voice-overs for videos</small></li><li><b>Higgsfield</b><small>generated images and video</small></li><li><b>Ollama</b><small>local models, no cloud</small></li></ul><ul class="grp"><li class="g">3D and video</li><li><b>Blender</b><small>product renders and flight clips, scripted in Python</small></li><li><b>three.js / TresJS</b><small>3D in the browser</small></li><li><b>GSAP + Lenis</b><small>scroll animation</small></li><li><b>Playwright</b><small>every recording on this page</small></li><li><b>ffmpeg</b><small>encoding and cutting</small></li></ul><ul class="grp"><li class="g">Back end</li><li><b>Laravel 13 / PHP 8.4</b><small>every app here</small></li><li><b>PostgreSQL + pgvector</b><small>data and search</small></li><li><b>Pest</b><small>tests</small></li><li><b>Mailgun</b><small>transactional mail</small></li><li><b>Sanctum / Passport / Fortify</b><small>auth</small></li></ul><ul class="grp"><li class="g">Front end</li><li><b>Vue 3 + Inertia</b><small>the app screens</small></li><li><b>Pinia</b><small>state</small></li><li><b>TypeScript</b><small>types</small></li><li><b>Tailwind 4 + shadcn-vue</b><small>styling and components</small></li><li><b>Vite</b><small>builds</small></li></ul><ul class="grp"><li class="g">Running it</li><li><b>Docker</b><small>every project</small></li><li><b>Hetzner + Caddy</b><small>hosting and HTTPS</small></li><li><b>Tailscale</b><small>private apps</small></li><li><b>GitHub</b><small>code and pull requests</small></li></ul></div>
+</section>
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h" class="contact-title">Let's build the next one.</h2>
+  <div class="contact-row">
+    <p>I'm Neal. By day I build an applicant tracking system in Laravel and Vue. At night I build the tools I wish existed, with Claude Code as a fast colleague: I set the plan and the standard, and I review every line.</p>
+    <p class="contact-links"><a href="https://github.com/WickeNeal">GitHub: WickeNeal</a><a href="../classic/">The plain version of this page</a><small>Belgium · English and Dutch</small></p>
+  </div>
+</section>
+</main>
+<footer class="foot"><span>Neal Wicke, 2026</span><span>Built with three.js, GSAP and Lenis. Recorded with Playwright. Leadflow shows sample data.</span></footer>
+<dialog class="reel-dlg" aria-label="Showreel"><video controls playsinline preload="none" src="../media/showreel.mp4" poster="../media/showreel.jpg"></video><button type="button" class="btn" data-close>Close</button></dialog>
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script src="../vendor/SplitText.min.js"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script>window.WALL=[["studio","animator-studio","Animator Studio"],["claude-os","claude-os","claude-os"],["leadflow","leadflow","Leadflow"],["bijzaak","bijzaak","Bijzaak"],["corvane","corvane","Corvane"],["pluk","pluk","PLUK"],["knights","knights","Knight sprites"],["portfolio-scroll-desktop","portfolio","Portfolio"],["loop-atelier-swiss","motion","Hero loop"],["loop-halo-aurora","motion","Hero loop"],["loop-moss-kinetic","motion","Hero loop"],["loop-relay-dark","motion","Hero loop"],["loop-stack-fan","motion","Hero loop"],["loop-tally-bento","motion","Hero loop"]];</script>
+<script type="module" src="epic.js"></script>
+</body>
+</html>
