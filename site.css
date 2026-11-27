@@ -38,7 +38,7 @@ p{margin:0}
 
 .hero{padding-top:clamp(40px,7vw,104px)}
 .hero-text{display:grid;gap:28px}
-.hero h1{font-size:clamp(46px,8.2vw,124px);line-height:.94;letter-spacing:-.045em}
+.hero h1{font-size:clamp(44px,6.9vw,112px);line-height:.94;letter-spacing:-.045em}
 .lead{font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:34em}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hero-reel{margin:clamp(40px,5vw,72px) 0 0}

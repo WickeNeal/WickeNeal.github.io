@@ -15,11 +15,12 @@
   vids.forEach((v) => { v.removeAttribute('autoplay'); vio.observe(v); });
 
   const reel = document.querySelector('.hero-reel video');
+  reel.addEventListener('loadedmetadata', () => { if (reel.muted && reel.currentTime < 2.7) reel.currentTime = 2.7; }, { once: true });
   const sound = document.querySelector('[data-sound]');
   sound.addEventListener('click', () => {
     const on = sound.getAttribute('aria-pressed') !== 'true';
     sound.setAttribute('aria-pressed', String(on));
-    sound.textContent = on ? 'Mute the reel' : 'Play the reel with sound';
+    sound.textContent = on ? 'Zet het geluid uit' : 'Speel de reel met geluid';
     reel.muted = !on;
     if (on) { reel.currentTime = 0; reel.play().catch(() => {}); reel.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); }
   });
